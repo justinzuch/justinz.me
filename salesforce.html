@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-02S0KTSXG8"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-02S0KTSXG8');
+</script>
+
+    <title>Salesforce Examples | Justin Zuchowski</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* Page-specific styles for Salesforce example cards.
+           Uses the same tokens as style.css: --primary-color, --accent-color, --bg-light. */
+        .walkthrough-list {
+            padding-left: 1.15rem;
+            margin-bottom: 0;
+        }
+
+        .walkthrough-list li + li {
+            margin-top: 0.35rem;
+        }
+
+        .walkthrough-label {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-top: 1rem;
+            margin-bottom: 0.25rem;
+        }
+
+        /* Screenshot gallery + lightbox */
+        .shot-gallery {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+        }
+
+        .shot-thumb {
+            display: block;
+            padding: 0;
+            border: 1px solid #dee2e6;
+            border-radius: 0.375rem;
+            overflow: hidden;
+            background-color: var(--bg-light, #f8f9fa);
+            aspect-ratio: 16 / 10;
+            cursor: zoom-in;
+            transition: transform 0.15s ease, box-shadow 0.15s ease;
+        }
+
+        .shot-thumb:hover,
+        .shot-thumb:focus-visible {
+            transform: translateY(-2px);
+            box-shadow: 0 0.25rem 0.75rem rgba(0, 0, 0, 0.12);
+        }
+
+        .shot-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+
+        /* Shown automatically when the image file does not exist yet */
+        .shot-thumb.is-missing {
+            cursor: default;
+            display: grid;
+            place-items: center;
+            color: #6c757d;
+            font-size: 0.75rem;
+            border-style: dashed;
+        }
+
+        .shot-thumb.is-missing:hover { transform: none; box-shadow: none; }
+
+        .shot-caption {
+            font-size: 0.75rem;
+            color: #6c757d;
+            margin-top: 0.25rem;
+            line-height: 1.3;
+        }
+
+        #shotModal .modal-body img {
+            width: 100%;
+            height: auto;
+            border-radius: 0.375rem;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-light bg-white sticky-top shadow-sm">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">JustinZ.me</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Resume</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="projects.html" aria-current="page">Projects</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section text-center">
+        <div class="container">
+            <h1 class="display-5 fw-bold text-dark">Salesforce Examples</h1>
+            <p class="lead text-secondary mb-2">These examples show configurations built in a Trailhead playground with the Nonprofit Success Pack (NPSP) and sample data.<br> 
+                <strong>Note:</strong><em> Not production/client data.</em></p>
+            <p class="mb-0"><a href="projects.html"><i class="bi bi-arrow-left me-1"></i>Back to Projects</a></p>
+        </div>
+    </header>
+
+    <main class="container my-5">
+        <div class="row g-4">
+
+            <!-- Card 1: Major Gift Alert (coming soon). Full version saved in major-gift-card-snippet.html -->
+            <div class="col-12">
+                <article class="card card-project">
+                    <div class="card-body">
+                        <h2 class="h5 card-title fw-bold"><i class="bi bi-lightning-charge me-2"></i>Major Gift Alert (Record-Triggered Flow) <span class="badge text-bg-secondary align-middle ms-1">Coming soon</span></h2>
+                        <p class="card-text text-secondary mb-0">This example will show a record-triggered flow that flags a Closed Won donation at or above a major-gift threshold and alerts the designated recipient, so a thank-you or major-gift follow-up is not missed. A write-up and screenshots are on the way.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 2: Data Loader sample data -->
+            <div class="col-12 col-lg-6">
+                <article class="card h-100 card-project">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h5 card-title fw-bold"><i class="bi bi-database me-2"></i>Loading Sample Data with Data Loader</h2>
+                        <p class="card-text text-secondary">This example covers using Salesforce Data Loader to import sample data from CSV files into the NPSP Data Import object in the playground.</p>
+                        <p class="walkthrough-label">Business problem</p>
+                        <p class="small text-secondary mb-0">A new NPSP playground starts mostly empty. Sample donor and gift records make it possible to configure and demonstrate automation with realistic data.</p>
+                        <p class="walkthrough-label">What&rsquo;s configured</p>
+                        <p class="small text-secondary mb-0">Sample CSV files are loaded with Data Loader into the NPSP Data Import object (<code>npsp__DataImport__c</code>). The optional step for relating records with lookup fields is shown, and the CSV column headers are mapped to NPSP fields.</p>
+                        <p class="walkthrough-label">Result</p>
+                        <p class="small text-secondary mb-0">A first load of 25 records and a second load of 100 records both completed with 0 errors.</p>
+
+                        <!-- SCREENSHOTS: files live in images/salesforce/dataloader/. To add one, copy a <figure> block and update src, alt, and data-caption. -->
+                        <p class="walkthrough-label">Screenshots</p>
+                        <div class="shot-gallery mb-1" data-gallery="dataloader">
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="Sample CSV files and Data Loader">
+                                    <img src="images/salesforce/dataloader/01-sample-csvs.webp" alt="Folder with two sample CSV files next to the Data Loader main window" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">Sample CSV files and Data Loader</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="Step 1: Log in to the org">
+                                    <img src="images/salesforce/dataloader/02-login.webp" alt="Data Loader step 1, logging in to the Salesforce org" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">Step 1: Log in to the org</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="Step 2: Select NPSP Data Import object">
+                                    <img src="images/salesforce/dataloader/03-select-object.webp" alt="Data Loader step 2 with the NPSP Data Import object (npsp__DataImport__c) selected" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">Step 2: Select NPSP Data Import object</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="CSV ready: 25 rows">
+                                    <img src="images/salesforce/dataloader/04-data-selection.webp" alt="Data Selection dialog confirming the CSV has 25 rows" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">CSV ready: 25 rows</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="Relate records with lookup fields">
+                                    <img src="images/salesforce/dataloader/05-lookup-relationships.webp" alt="Data Loader step for relating records using lookup fields" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">Relate records with lookup fields</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="CSV headers mapped to NPSP fields">
+                                    <img src="images/salesforce/dataloader/06-field-mapping.webp" alt="Mapping dialog matching CSV column headers to NPSP Data Import fields" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">CSV headers mapped to NPSP fields</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="25 records inserted, 0 errors">
+                                    <img src="images/salesforce/dataloader/07-results-25.webp" alt="Data Loader results showing 25 successful inserts and 0 errors" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">25 records inserted, 0 errors</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="100 records inserted, 0 errors">
+                                    <img src="images/salesforce/dataloader/08-results-100.webp" alt="Data Loader results showing 100 successful inserts and 0 errors" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">100 records inserted, 0 errors</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Card 3: Installing & Configuring NPSP -->
+            <div class="col-12 col-lg-6">
+                <article class="card h-100 card-project">
+                    <div class="card-body d-flex flex-column">
+                        <h2 class="h5 card-title fw-bold"><i class="bi bi-sliders me-2"></i>Installing &amp; Configuring NPSP</h2>
+                        <p class="card-text text-secondary">This example covers installing Salesforce.org&rsquo;s Nonprofit Success Pack in a Trailhead playground and reviewing the core settings so the org is ready for donor and donation work.</p>
+                        <!-- CONFIRM: install and Health Check are shown in the screenshots; edit the other steps to match what was actually done -->
+                        <p class="walkthrough-label">Typical playground setup steps</p>
+                        <ol class="walkthrough-list small text-secondary">
+                            <li>Install NPSP and its dependency packages from Salesforce.org into the Trailhead playground.</li>
+                            <li>Review NPSP Settings, including the Household Account model and household naming.</li>
+                            <li>Confirm donation Opportunity record types and stages.</li>
+                            <li>Review Customizable Rollups and donor statistics.</li>
+                            <li>Check Recurring Donations settings.</li>
+                            <li>Review NPSP page layouts and the NPSP app.</li>
+                            <li>Verify the setup with a test contact and donation.</li>
+                            <li>Run the NPSP Health Check from NPSP Settings &gt; System Tools and confirm all tests pass.</li>
+                        </ol>
+
+                        <!-- SCREENSHOTS: files live in images/salesforce/npsp/. To add one, copy a <figure> block and update src, alt, and data-caption. -->
+                        <p class="walkthrough-label">Screenshots</p>
+                        <div class="shot-gallery mb-1" data-gallery="npsp">
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="NPSP and dependency packages installed">
+                                    <img src="images/salesforce/npsp/01-installed-packages.webp" alt="Setup Installed Packages page listing NPSP and its dependency packages" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">NPSP and dependency packages installed</figcaption>
+                            </figure>
+                            <figure class="mb-0">
+                                <button type="button" class="shot-thumb w-100" data-caption="NPSP Health Check: all tests passed">
+                                    <img src="images/salesforce/npsp/02-health-check.webp" alt="NPSP Settings Health Check showing all tests passed" loading="lazy">
+                                </button>
+                                <figcaption class="shot-caption">NPSP Health Check: all tests passed</figcaption>
+                            </figure>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Lightbox: one shared modal for every screenshot on the page -->
+    <div class="modal fade" id="shotModal" tabindex="-1" aria-labelledby="shotModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-xl modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title h6 mb-0" id="shotModalLabel">Screenshot</h2>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <img src="" alt="">
+                </div>
+                <div class="modal-footer justify-content-between">
+                    <button type="button" class="btn btn-outline-dark btn-sm" id="shotPrev"><i class="bi bi-chevron-left"></i> Previous</button>
+                    <span class="small text-secondary" id="shotCount"></span>
+                    <button type="button" class="btn btn-outline-dark btn-sm" id="shotNext">Next <i class="bi bi-chevron-right"></i></button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="bg-dark text-white py-4 mt-auto">
+        <div class="container text-center">
+            <p class="mb-0 small">&copy; <span id="year"></span> Justin Zuchowski.</p>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="script.js"></script>
+    <script>
+        // Screenshot lightbox. Missing image files show a "coming soon" tile instead of a broken image.
+        (function () {
+            const modalEl = document.getElementById('shotModal');
+            const modal = new bootstrap.Modal(modalEl);
+            const modalImg = modalEl.querySelector('.modal-body img');
+            const title = document.getElementById('shotModalLabel');
+            const count = document.getElementById('shotCount');
+            const prevBtn = document.getElementById('shotPrev');
+            const nextBtn = document.getElementById('shotNext');
+            let items = [];
+            let index = 0;
+
+            function markMissing(btn) {
+                btn.classList.add('is-missing');
+                btn.disabled = true;
+                btn.innerHTML = '<span>Screenshot<br>coming soon</span>';
+            }
+
+            document.querySelectorAll('.shot-thumb').forEach(function (btn) {
+                const img = btn.querySelector('img');
+                if (img.complete && img.naturalWidth === 0) markMissing(btn);
+                img.addEventListener('error', function () { markMissing(btn); });
+
+                btn.addEventListener('click', function () {
+                    const gallery = btn.closest('[data-gallery]');
+                    items = Array.from(gallery.querySelectorAll('.shot-thumb:not(.is-missing)'));
+                    index = items.indexOf(btn);
+                    show();
+                    modal.show();
+                });
+            });
+
+            function show() {
+                const btn = items[index];
+                const img = btn.querySelector('img');
+                modalImg.src = img.src;
+                modalImg.alt = img.alt;
+                title.textContent = btn.dataset.caption || img.alt;
+                count.textContent = (index + 1) + ' of ' + items.length;
+                prevBtn.disabled = items.length < 2;
+                nextBtn.disabled = items.length < 2;
+            }
+
+            prevBtn.addEventListener('click', function () { index = (index - 1 + items.length) % items.length; show(); });
+            nextBtn.addEventListener('click', function () { index = (index + 1) % items.length; show(); });
+            modalEl.addEventListener('keydown', function (e) {
+                if (e.key === 'ArrowLeft') prevBtn.click();
+                if (e.key === 'ArrowRight') nextBtn.click();
+            });
+        })();
+    </script>
+</body>
+</html>
